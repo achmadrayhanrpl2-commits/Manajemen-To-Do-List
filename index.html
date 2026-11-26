@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app">
+
+        <header class="hero">
+            <div class="brand">✦ TASKFLOW</div>
+            <h1>Manajemen To-Do List</h1>
+            <p>Atur aktivitasmu, selesaikan satu per satu.</p>
+        </header>
+
+        <!-- Statistik -->
+        <section class="stats">
+            <div class="stat">
+                <span>Total Tugas</span>
+                <strong id="totalCount">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Belum Selesai</span>
+                <strong id="pendingCount">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Selesai</span>
+                <strong id="doneCount">0</strong>
+            </div>
+        </section>
+
+        <!-- Form Tambah Tugas -->
+        <section class="panel">
+            <h2 id="formTitle">Tambah Tugas Baru</h2>
+
+            <form id="taskForm">
+
+                <input type="hidden" id="editId">
+
+                <div class="form-grid">
+
+                    <label class="wide">
+                        Nama Tugas
+                        <input
+                            type="text"
+                            id="taskName"
+                            placeholder="Masukkan nama tugas..."
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Kategori
+                        <select id="taskCategory">
+                            <option value="Sekolah">Sekolah</option>
+                            <option value="Pribadi">Pribadi</option>
+                            <option value="Pekerjaan">Pekerjaan</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Deadline
+                        <input type="date" id="taskDeadline">
+                    </label>
+
+                </div>
+
+                <div class="form-actions">
+                    <button class="primary" type="submit" id="submitBtn">
+                        + Tambahkan Tugas
+                    </button>
+
+                    <button
+                        class="secondary hidden"
+                        type="button"
+                        id="cancelEdit">
+                        Batal Edit
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Daftar Tugas -->
+        <section class="list-panel">
+
+            <div class="list-header">
+                <h2>Daftar Aktivitas</h2>
+
+                <select id="filterStatus">
+                    <option value="all">Semua Tugas</option>
+                    <option value="pending">Belum Selesai</option>
+                    <option value="done">Selesai</option>
+                </select>
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+
+            <div id="emptyState" class="empty">
+                Belum ada tugas. Tambahkan tugas pertamamu!
+            </div>
+
+        </section>
+
+        <footer>
+            Data tersimpan otomatis di browser kamu ✨
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

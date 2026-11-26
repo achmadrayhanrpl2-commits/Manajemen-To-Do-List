@@ -1,0 +1,333 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+    --ink: #172554;
+    --muted: #64748b;
+    --blue: #4f46e5;
+    --light: #eef2ff;
+    --border: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(
+        140deg,
+        #e0f2fe,
+        #eef2ff 45%,
+        #fdf2f8
+    );
+    font-family: 'Nunito', Arial, sans-serif;
+    color: var(--ink);
+    padding: 32px 16px;
+}
+
+.app {
+    max-width: 900px;
+    margin: auto;
+}
+
+.hero {
+    text-align: center;
+    padding: 14px 10px 26px;
+}
+
+.brand {
+    display: inline-block;
+    background: white;
+    color: #4f46e5;
+    border: 1px solid #c7d2fe;
+    border-radius: 30px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin: 16px 0 8px;
+    font-weight: 800;
+}
+
+.hero p {
+    color: var(--muted);
+    margin: 0;
+}
+
+/* Statistik */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.stat,
+.panel,
+.list-panel {
+    background: #ffffffd9;
+    border: 1px solid white;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px #1e293b0b;
+}
+
+.stat {
+    padding: 18px 20px;
+}
+
+.stat span {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 4px;
+    color: var(--blue);
+}
+
+/* Form */
+
+.panel,
+.list-panel {
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 0 0 16px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: white;
+    padding: 12px;
+    font: inherit;
+    color: var(--ink);
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px #818cf833;
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: 0;
+    border-radius: 11px;
+    padding: 11px 16px;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+.primary {
+    background: var(--blue);
+    color: white;
+}
+
+.secondary {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+/* Daftar tugas */
+
+.list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.list-header h2 {
+    margin: 0;
+}
+
+.list-header select {
+    width: auto;
+    margin: 0;
+}
+
+.task-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: white;
+}
+
+.task.completed {
+    background: #f8fafc;
+}
+
+.check {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--blue);
+    flex-shrink: 0;
+}
+
+.task-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.task-title {
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.completed .task-title {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.tag {
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.actions {
+    display: flex;
+    gap: 7px;
+}
+
+.actions button {
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+.edit {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.delete {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    padding: 12px;
+}
+
+/* Tampilan HP */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 18px 12px;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 14px;
+    }
+
+    .stat strong {
+        font-size: 24px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wide {
+        grid-column: auto;
+    }
+
+    .task {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .actions {
+        margin-left: 34px;
+    }
+
+    .list-header select {
+        width: 100%;
+    }
+}
